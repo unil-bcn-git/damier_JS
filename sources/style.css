@@ -1,0 +1,37 @@
+
+:root {
+  --size: 50px;
+  --color: black;
+}
+
+table.board {
+  border: 2px solid var(--color);
+  border-collapse:collapse;
+}
+
+table.board td {
+  height: var(--size);
+  width: var(--size);
+  text-align: center;
+}
+
+table.board tr {
+  height: var(--size);
+}
+
+table.board tr:nth-child(odd) td:nth-child(odd),
+table.board tr:nth-child(even) td:nth-child(even) {
+  background: var(--color);
+}
+
+label {
+  display: block;
+  font:
+    1rem "Fira Sans",
+    sans-serif;
+}
+
+input,
+label {
+  margin: 0.4rem 0;
+}
