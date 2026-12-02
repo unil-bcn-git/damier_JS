@@ -39,10 +39,6 @@ class damier {
 }
 
 
-
-
-
-
     function draw_chessboard(rows, columns) {
 
         const container = document.getElementById("table-container");
@@ -60,6 +56,7 @@ class damier {
             for (let index_columns = 0; index_columns < columns; index_columns++) {
             
                 const cell = document.createElement("td");
+                cell.innerHTML = `${index_rows+1}. ${index_columns+1}`;
                 row.appendChild(cell);
             
             }
@@ -68,6 +65,43 @@ class damier {
         }
         container.appendChild(table);
     }
+
+
+
+    function draw_second_chessboard(rows, columns) {
+
+        const container = document.getElementById("table-container2");
+        var table = [];
+
+        table = document.createElement("table");
+
+        table.id = "id_table1";
+        
+        table.className = "table1";
+        let white_colour_flag = false;
+        for (let index_rows = 0; index_rows < rows; index_rows++) {
+
+            const row = document.createElement("tr");
+
+            for (let index_columns = 0; index_columns < columns; index_columns++) {
+            
+                let cell = document.createElement("td");
+
+                cell.innerHTML = `${index_rows+1}. ${index_columns+1}`;
+                if (white_colour_flag){
+                    cell.setAttribute('class', 'red_tile1');
+                } else {
+                    cell.setAttribute('div', 'black_tile1');
+                }
+
+                row.appendChild(cell);   
+            }
+            
+            table.appendChild(row);
+        }
+        container.appendChild(table);
+    }
+
 
 /*
         var button  = document.getElementById( "id_submit");
@@ -82,8 +116,9 @@ class damier {
     });
 */
 
+
     document.addEventListener('DOMContentLoaded', (event) => {
-        document.getElementById("myForm").addEventListener("submit", function(e) {
+        document.getElementById("myForm1").addEventListener("submit", function(e) {
             e.preventDefault() // Cancel the default action
             var data = [];
             data[0] = document.getElementsByName('rows')[0].value;
@@ -95,5 +130,18 @@ class damier {
     });
 
 
-    draw_chessboard(5,7);
+    document.addEventListener('DOMContentLoaded', (event) => {
+        document.getElementById("myForm2").addEventListener("submit", function(e) {
+            e.preventDefault() // Cancel the default action
+            var data = [];
+            data[0] = document.getElementsByName('rows2')[0].value;
+            data[1] = document.getElementsByName('columns2')[0].value;
+            console.log(data);
+            document.getElementById("table-container2").innerHTML = ""; 
+            draw_second_chessboard(data[0], data[1]);
+        });
+    });
+
+
+
 

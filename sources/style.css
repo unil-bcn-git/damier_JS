@@ -2,12 +2,22 @@
 :root {
   --size: 50px;
   --color: black;
+  color: black;
+  font-size: 20px;
+
+}
+
+table-container.body{
+    background-color: rgb(221, 188, 221);
+    padding: 100px;
+    border: 10px;
 }
 
 table.board {
+
   border: 2px solid var(--color);
   border-collapse:collapse;
-}
+ }
 
 table.board td {
   height: var(--size);
@@ -22,6 +32,44 @@ table.board tr {
 table.board tr:nth-child(odd) td:nth-child(odd),
 table.board tr:nth-child(even) td:nth-child(even) {
   background: var(--color);
+  color: white;
+}
+
+
+
+table.table1 {
+  border: 2px solid var(--color);
+  border-collapse:collapse;
+}
+
+table.table1 td {
+  height: var(--size);
+  width: var(--size);
+  text-align: center;
+  background: red;
+}
+
+table.table1 tr {
+  height: var(--size);
+}
+
+table.table1 tr:nth-child(odd) td:nth-child(odd),
+table.table1 tr:nth-child(even) td:nth-child(even) {
+  background: var(--color);
+  color:white;
+}
+
+
+
+
+.black_tile1 {
+    border: 2px solid black;
+    background: red;
+}
+
+.red_tile1 {
+    border: 2px solid black;
+    background: white;
 }
 
 label {
